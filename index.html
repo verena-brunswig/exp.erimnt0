@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MULTI.WINDOW — digital space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Hydra queda en una capa fija y no se reinicia al cambiar de pantalla -->
+  <canvas id="hydra-canvas"></canvas>
+  <div class="screen-tint"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-screen="home">MULTI.WINDOW.exe</a>
+    <span class="system-status"><i></i> SIGNAL ONLINE</span>
+  </header>
+
+  <main>
+    <section class="screen active" id="home">
+      <div class="home-copy">
+        <p class="eyebrow">AN EXPERIMENTAL DIGITAL SPACE</p>
+        <h1>MULTI<br>WINDOW</h1>
+        <p class="intro">A space for moving images, digital fragments<br>and audiovisual experiments.</p>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-button nav-windows" data-screen="windows">
+          <span class="button-number">01</span><span>WINDOWS</span><span class="button-arrow">↗</span>
+        </button>
+        <button class="nav-button nav-about" data-screen="about">
+          <span class="button-number">02</span><span>ABOUT</span><span class="button-arrow">↗</span>
+        </button>
+        <button class="nav-button nav-archive" data-screen="archive">
+          <span class="button-number">03</span><span>ARCHIVE</span><span class="button-arrow">↗</span>
+        </button>
+      </nav>
+
+      <div class="popup popup-welcome" id="welcome-popup">
+        <div class="window-bar"><span>WELCOME.exe</span><button class="close-popup" aria-label="Cerrar">×</button></div>
+        <div class="popup-content">
+          <strong>WELCOME TO THE INTERFACE</strong>
+          <p>Un espacio de experimentación audiovisual.</p>
+          <p class="tiny">SYSTEM MESSAGE: everything is connected.</p>
+          <button class="classic-button close-popup">OK</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="windows">
+      <div class="section-heading">
+        <p class="eyebrow">01 / LIVE MEDIA</p>
+        <h2>WINDOWS</h2>
+        <p>Arrastrá las ventanas, cargá tus propios archivos y armá tu collage.</p>
+      </div>
+      <div class="toolbar">
+        <label class="classic-button upload-button">+ ADD MEDIA
+          <input id="media-upload" type="file" accept="image/*,video/*" multiple>
+        </label>
+        <button class="classic-button" id="add-text-window">+ TEXT WINDOW</button>
+        <button class="classic-button" id="reset-windows">RESET WINDOWS</button>
+      </div>
+      <div id="window-stage" class="window-stage">
+        <article class="media-window sample-window" style="left:8%;top:12%">
+          <div class="window-bar"><span>fragment_01.txt</span><button class="window-close">×</button></div>
+          <div class="sample-content">MOVING IMAGES<br> / DIGITAL MEMORY<br> / OPEN WINDOWS</div>
+        </article>
+        <article class="media-window sample-window second-window" style="left:48%;top:38%">
+          <div class="window-bar"><span>system_note.exe</span><button class="window-close">×</button></div>
+          <div class="sample-content sample-alt">THIS WINDOW<br>HAS NO PURPOSE.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">02 / INFORMATION</p>
+        <h2>ABOUT</h2>
+        <p>Un entorno digital para explorar la superposición de imágenes, ventanas y señales.</p>
+      </div>
+      <div class="text-panel">
+        <div class="window-bar"><span>README.txt</span><button class="window-close">×</button></div>
+        <div class="text-panel-body">
+          <h3>WELCOME INSIDE.</h3>
+          <p>Este proyecto propone una interfaz como espacio de experimentación audiovisual: ventanas que se abren, imágenes que se superponen y señales generativas que permanecen en movimiento.</p>
+          <p>La navegación funciona como un recorrido por diferentes habitaciones digitales.</p>
+          <p class="tiny">STATUS: UNDER CONSTRUCTION / ALWAYS IN PROCESS</p>
+        </div>
+      </div>
+      <div class="popup popup-error">
+        <div class="window-bar"><span>ERROR_404.exe</span><button class="window-close">×</button></div>
+        <div class="popup-content"><strong>REALITY NOT FOUND</strong><p>Please try another dimension.</p></div>
+      </div>
+    </section>
+
+    <section class="screen" id="archive">
+      <div class="section-heading">
+        <p class="eyebrow">03 / COLLECTION</p>
+        <h2>ARCHIVE</h2>
+        <p>Fragmentos, registros y materiales audiovisuales.</p>
+      </div>
+      <div class="archive-grid">
+        <div class="archive-card"><span>01</span><strong>VIDEO FRAGMENTS</strong><small>moving image / experiments</small></div>
+        <div class="archive-card"><span>02</span><strong>DIGITAL MEMORIES</strong><small>images / files / traces</small></div>
+        <div class="archive-card"><span>03</span><strong>LIVE SIGNALS</strong><small>hydra / p5.js / realtime</small></div>
+      </div>
+      <div class="popup archive-popup">
+        <div class="window-bar"><span>archive_info.txt</span><button class="window-close">×</button></div>
+        <div class="popup-content">THE ARCHIVE IS NEVER COMPLETE.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <span class="footer-label">MULTI.WINDOW / 2026</span>
+    <nav aria-label="Navegación inferior">
+      <button data-screen="home">HOME</button>
+      <button data-screen="windows">WINDOWS</button>
+      <button data-screen="about">ABOUT</button>
+      <button data-screen="archive">ARCHIVE</button>
+    </nav>
+    <span class="footer-label">HYDRA SIGNAL ●</span>
+  </footer>
+
+  <script src="https://unpkg.com/hydra-synth"></script>
+  <script src="js/hydra-background.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
